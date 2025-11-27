@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Sigmar&display=swap');
+html,
+body {
+    background-color: #F5F5F5;
+    margin: 0px;
+    display: grid;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container .solvifying canvas {
+    height: 100%;
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    background-color: #F5F5F5;
+    margin: 0 auto;
+}
+
+.container {
+    display: grid;
+    grid-template: repeat(18, 50px) / repeat(36, 50px);
+    background-color: #F5F5F5;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container .header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    height: 70px;
+    align-items: center;
+    flex-direction: row;
+    grid-area: 1/1/3/40;
+    background-color: black;
+    color: #F5F5F5;
+    padding-left: 30px;
+    font-size: 2em;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container .solvifying {
+    grid-area: 4/5/30/38;
+    background-color: #e3e2e2;
+    border-radius: 50px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 40px;
+}
+
+.container .solvifying h1 {
+    text-align: center;
+}
+
+.nav_item {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.nav_item:hover {
+    transform: scale(1.05);
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.108);
+}
+
+button.nav_item {
+    margin-top: 40px;
+    height: 80px;
+    width: 120px;
+    border-radius: 30px;
+    border: none;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+a.nav_item {
+    margin-left: 200px;
+    height: 40px;
+    width: 100px;
+    border-radius: 30px;
+    text-align: center;
+    padding-top: 30px;
+    text-decoration: none;
+    background-color: #000000;
+    color: #fff;
+}
+
+a.nav_item:hover {
+    transform: scale(1.05);
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.108);
+}
+
+.back {
+    background-color: #e3e2e2;
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: auto 50%;
+    margin-top: 0px;
+    color: #000000;
+    border: none;
+    outline: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    margin-left: 100px;
+    margin-bottom: 20px;
+    height: 20px;
+    padding: 20px 10px 20px 0px;
+    font-size: 1em;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.back:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.176);
+}

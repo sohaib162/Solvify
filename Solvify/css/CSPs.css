@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Sigmar&display=swap');
+html,
+body {
+    background-color: #F5F5F5;
+    margin: 0px;
+    display: grid;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container {
+    display: grid;
+    background-color: #F5F5F5;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container .header {
+    position: fixed;
+    display: flex;
+    position: sticky;
+    top: 0;
+    align-items: center;
+    flex-direction: row;
+    height: 70px;
+    background-color: black;
+    color: #F5F5F5;
+    padding-left: 30px;
+    font-size: 1.3em;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.btn {
+    display: inline-block;
+    margin-left: 25%;
+    padding: 10px 10px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.btn:hover {
+    background-color: #26d04e;
+    color: #fff;
+}
+
+.games {
+    margin: 50px 100px 20px 100px;
+    background-color: #e3e2e2;
+    padding-bottom: 30px;
+    border-radius: 30px;
+}
+
+.games h1 {
+    font-size: large;
+    text-align: center;
+    padding-top: 30px;
+}
+
+.nqueens {
+    padding-left: 25%;
+    padding-top: 1%;
+}
+
+.nqueens .btn {
+    margin-bottom: 20px;
+}
+
+.sudoku {
+    padding-left: 25%;
+}
+
+.sudoku .btn {
+    margin-left: 28%;
+}
+
+.back {
+    background-color: #e3e2e2;
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: auto 50%;
+    margin-top: 0px;
+    color: #000000;
+    border: none;
+    outline: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    margin-left: 100px;
+    margin-bottom: 20px;
+    height: 20px;
+    padding: 20px 10px 20px 0px;
+    font-size: 1em;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.back:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.176);
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="../solvify.svg">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+    <title>solvify..CSP</title>
+
+    <link rel="stylesheet" href="../css/CSPs.css">
+
+    <script src="javascripts/scale.fix.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <ion-icon name="checkmark-done-outline"></ion-icon>
+            <p>&nbsp;Solvify</p>
+        </div>
+        <section>
+            <div class="games">
+                <h1>Constraints satisfaction problems:</h1>
+                <div class="sudoku">
+                    <br/>
+                    <button id="sudoku-button" class="btn btn-outline-danger">Solvify Sudoku</button>
+                    <br/>
+                    <span id="sudoku-start" style="float: left; font-family: Consolas, monospace;"></span>
+                    <span id="sudoku" style="float: left; font-family: Consolas, monospace;"></span>
+                    <br/>
+                </div>
+                <div class="nqueens">
+                    <button id="nqueens-button" class="btn btn-outline-danger">Solvify 12-Queens Problem</button>
+                    <br/>
+                    <span id="nqueens" style="font-family: Consolas, monospace;"></span>
+
+                </div>
+
+            </div>
+
+
+            <script src="csp.js"></script>
+            <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+            <script>
+                (function() {
+                    function solve_nqueens() {
+                        var SIZE = 12,
+                            board = {},
+                            variables = {},
+                            constraints = [];
+
+                        function not_colliding(i, j) {
+                            function diagonal(a, b) {
+                                return Math.abs(a[0] - b[0]) == Math.abs(a[1] - b[1]);
+                            }
+                            return !(i[0] == j[0] || i[1] == j[1] || diagonal(i, j));
+                        }
+
+                        for (var i = 0; i < SIZE; i++) {
+                            var queenPos = [];
+                            for (var j = 0; j < SIZE; j++) {
+                                queenPos.push([i, j]);
+                                if (i != j) {
+                                    constraints.push([i, j, not_colliding]);
+                                }
+                            }
+                            variables[i] = queenPos;
+                        }
+                        board.variables = variables;
+                        board.constraints = constraints;
+
+                        var node = document.getElementById('nqueens');
+
+                        function visualize(assigned) {
+                            var text = '',
+                                divider = '';
+                            for (var i = 0; i < SIZE * 6 + 1; i++) {
+                                divider += '-';
+                            }
+                            text += divider + '<br/>'
+                            for (var i = 0; i < SIZE; i++) {
+                                for (var j = 0; j < SIZE; j++) {
+                                    text += '|';
+                                    var mid = assigned[j] && assigned[j][0][1] == i ? j : '&nbsp; ';
+                                    text += '&nbsp; ' + mid + ' &nbsp;';
+                                }
+                                text += '|<br/>' + divider + '<br/>'
+                            }
+                            node.innerHTML = text;
+                        }
+                        board.cb = visualize;
+                        board.timeStep = 500;
+
+                        visualize({});
+                        csp.solve(board);
+                    }
+                    document.getElementById('nqueens-button').onclick = solve_nqueens;
+                })();
+            </script>
+
+            <script>
+                (function() {
+                    function generate_sudoku() {
+                        var starting_nums = [1, 4, 7, 2, 5, 8, 3, 6, 9],
+                            SIZE = 9,
+                            BLOCK = Math.sqrt(SIZE) | 0,
+                            board = [];
+                        for (var i = 0; i < SIZE; i++) {
+                            var row = [],
+                                starting = starting_nums[i];
+                            for (var j = 0; j < SIZE; j++) {
+                                row.push(starting++);
+                                if (starting == SIZE + 1) {
+                                    starting = 1;
+                                }
+                            }
+                            board.push(row);
+                        }
+
+                        function transpose(array) {
+                            return array[0].map(function(_, i) {
+                                return array.map(function(row) {
+                                    return row[i];
+                                });
+                            });
+                        }
+
+                        function swapRows(array) {
+                            var row1 = (Math.random() * SIZE) | 0,
+                                blockInd = row1 / BLOCK | 0, // Which block row1 is in.
+                                row2 = row1;
+                            while (row2 == row1) {
+                                row2 = BLOCK * blockInd + ((Math.random() * BLOCK) | 0);
+                            }
+                            var r1 = array[row1].slice(),
+                                r2 = array[row2].slice();
+                            array[row1] = r2;
+                            array[row2] = r1;
+                            return array;
+                        }
+
+                        function swapRowBlocks(array) {
+                            var b1 = (Math.random() * BLOCK) | 0,
+                                b2 = b1;
+                            while (b2 == b1) {
+                                b2 = (Math.random() * BLOCK) | 0;
+                            }
+                            for (var i = 0; i < BLOCK; i++) {
+                                var row1 = b1 * BLOCK + i,
+                                    row2 = b2 * BLOCK + i,
+                                    r1 = array[row1].slice(),
+                                    r2 = array[row2].slice();
+                                array[row1] = r2;
+                                array[row2] = r1;
+                            }
+                        }
+
+                        var ITERS = 500;
+                        for (var i = 0; i < ITERS; i++) {
+                            switch (i % 4) {
+                                case 0:
+                                    swapRows(board);
+                                    break;
+                                case 1:
+                                    board = transpose(swapRows(transpose(board)));
+                                    break;
+                                case 2:
+                                    swapRowBlocks(board);
+                                    break;
+                                case 3: // Transpose
+                                    board = transpose(board);
+                                    break;
+                            }
+                        }
+
+                        var selected = {},
+                            num_selected = 30;
+                        for (var ind = 0; ind < num_selected; ind++) {
+                            var i = (Math.random() * SIZE) | 0,
+                                j = (Math.random() * SIZE) | 0;
+                            if (selected[[i + 1, j + 1]]) {
+                                ind--;
+                            }
+                            selected[[i + 1, j + 1]] = board[i][j];
+                        }
+                        return selected;
+                    }
+
+                    function solve_sudoku() {
+                        var SIZE = 9,
+                            BLOCK_SIZE = Math.sqrt(SIZE) | 0,
+                            domain = [],
+                            sudoku = {},
+                            variables = {},
+                            constraints = [],
+                            filled_in = generate_sudoku();
+
+                        for (var i = 1; i <= SIZE; i++) {
+                            domain.push(i);
+                        }
+
+                        function neq(x, y) {
+                            return x != y;
+                        }
+
+                        for (var i = 1; i <= SIZE; i++) {
+                            for (var j = 1; j <= SIZE; j++) {
+                                var fi = filled_in[[i, j]];
+                                variables[[i, j]] = fi ? [fi] : domain.slice();
+
+
+                                for (var k = 1; k <= SIZE; k++) {
+                                    if (neq(i, j)) {
+                                        constraints.push([
+                                            [i, k],
+                                            [j, k], neq
+                                        ]);
+                                        constraints.push([
+                                            [k, i],
+                                            [k, j], neq
+                                        ]);
+                                    }
+                                }
+                                // Block constraints.
+                                var v = (i - 1) / BLOCK_SIZE | 0,
+                                    h = (j - 1) / BLOCK_SIZE | 0;
+                                for (var k = v * 3; k < (v + 1) * BLOCK_SIZE; k++) {
+                                    for (var m = h * 3; m < (h + 1) * BLOCK_SIZE; m++) {
+                                        if (neq(i, k + 1) || neq(j, m + 1)) {
+                                            constraints.push([
+                                                [k + 1, m + 1],
+                                                [i, j], neq
+                                            ]);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+
+                        sudoku.variables = variables;
+                        sudoku.constraints = constraints;
+
+                        var node = document.getElementById('sudoku');
+
+                        function visualize(assigned) {
+                            var text = '',
+                                divider = '';
+                            for (var i = 0; i <= SIZE * 4 - 1; i++) {
+                                divider += '-';
+                            }
+                            text += divider + '</br>';
+                            for (var i = 1; i <= SIZE; i++) {
+                                var row = '|';
+                                for (var j = 1; j <= SIZE; j++) {
+                                    row += assigned[[i, j]] || '&nbsp; ';
+                                    row += j % BLOCK_SIZE != 0 ? ' &nbsp; ' : ' | '; // block boundaries.
+                                }
+                                text += row + '</br>';
+                                if (i % BLOCK_SIZE == 0) {
+                                    text += divider + '<br/>';
+                                }
+                            }
+                            node.innerHTML = text;
+                            return text;
+                        }
+
+                        sudoku.cb = visualize;
+                        sudoku.timeStep = 500;
+
+                        document.getElementById('sudoku-start').innerHTML = visualize(filled_in);
+                        visualize({});
+                        var result = csp.solve(sudoku);
+                        if (result == 'FAILURE') {
+                            console.log(result);
+                        }
+                    }
+
+                    document.getElementById('sudoku-button').onclick = solve_sudoku; //function () {visualize(generate_sudoku());}//solve_sudoku;
+                })();
+            </script>
+
+        </section>
+
+        <a class="back" href="../index.html">
+            <ion-icon name="arrow-back-circle-outline"></ion-icon> Back</a>
+
+    </div>
+    <script>
+        fixScale(document);
+    </script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

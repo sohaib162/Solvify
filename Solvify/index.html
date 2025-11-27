@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>
+        Solvify
+    </title>
+
+    <link rel="icon" href="solvify.svg">
+
+    <meta charset="utf-8">
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/brython@3.9.1/brython.min.js"></script>
+
+
+    <script type="text/python" src="main.py">import main</script>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="body" onload="brython()">
+    <div class="container">
+
+
+        <dialog id="weights-modal">
+            <form id="weights-form">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-auto">
+                        Enter a value:
+                    </div>
+                    <div class="col-auto">
+                        <input id="weights-input" type="number" class="form-control" placeholder="1" min="1" required>
+                    </div>
+                    <div class="col-auto">
+                        <button id="weights-update" type="button" class="btn btn-primary">Update</button>
+                    </div>
+                    <div class="col-auto">
+                        <button id="weights-close" type="button" class="btn btn-danger">Close</button>
+                    </div>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog id="limit-modal">
+            <form id="limit-form">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-auto">
+                        Enter a limit:
+                    </div>
+                    <div class="col-auto">
+                        <input id="limit-input" type="number" class="form-control" placeholder="1" min="1" required>
+                    </div>
+                    <div class="col-auto">
+                        <button id="limit-update" type="button" class="btn btn-primary">Update</button>
+                    </div>
+                    <div class="col-auto">
+                        <button id="limit-close" type="button" class="btn btn-danger">Close</button>
+                    </div>
+                </div>
+            </form>
+        </dialog>
+
+        <div class="header">
+            <ion-icon name="checkmark-done-outline"></ion-icon>
+            <p>&nbsp;Solvify</p>
+        </div>
+        <div class="problem_def">
+            <div class="graph">
+                <div id="tools" class="tools" role="group" aria-label="tools">
+                    <input type="radio" class="btn-check" name="btnradio" id="add_node" autocomplete="off" checked>
+                    <label class="btn btn-outline-primary" for="add_node"><i class="fa fa-square"></i> Add node</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="add_edge" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="add_edge"><i class="fa fa-square"></i> Add edge</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="delete_node" autocomplete="off">
+                    <label class="btn btn-outline-danger" for="delete_node"><i class="fa fa-minus-square"></i> Delete
+                        node</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="delete_edge" autocomplete="off">
+                    <label class="btn btn-outline-danger" for="delete_edge"><i class="fa fa-minus-square"></i> Delete
+                        edge</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="toggle_goal" autocomplete="off">
+                    <label class="btn btn-outline-success" for="toggle_goal">Goal</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="update_heuristic" autocomplete="off">
+                    <label class="btn btn-outline-secondary" for="update_heuristic">Set Heuristic</label>
+
+                    <input type="radio" class="btn-check" name="btnradio" id="update_weight" autocomplete="off">
+                    <label class="btn btn-outline-secondary" for="update_weight">Set cost</label>
+                </div>
+                <div class="canvas">
+                    <canvas id="canvas"></canvas>
+                </div>
+
+
+                <div class="bottom-options" id="graph_type">
+
+                    <input type="radio" class="btn-check" name="graph-type" id="undirected_graph" autocomplete="off" checked>
+                    <label class="btn btn-outline-primary" for="undirected_graph">Undirected</label>
+
+                    <input type="radio" class="btn-check" name="graph-type" id="directed_graph" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="directed_graph">Directed</label>
+
+                </div>
+
+            </div>
+
+            <label for="inp" class="inp">
+                <input type="text" id="inp" placeholder="&nbsp;">
+                <span class="label">Problem Name</span>
+                <span class="focus-bg"></span>
+              </label>
+
+
+
+
+        </div>
+        <nav>
+            <p>Chouse a search algorithm:</p>
+            <p>Uninformed Search</p>
+
+            <div id="uninformed search" class="us" role="group" aria-label="uninformed search">
+                <input type="radio" class="btn-check" name="search" id="breadth-first" autocomplete="off" checked>
+                <label class="btn btn-outline-primary" for="breadth-first">Breadth First</label>
+
+                <input type="radio" class="btn-check" name="search" id="depth-first" autocomplete="off">
+                <label class="btn btn-outline-primary" for="depth-first">Depth First</label>
+
+                <input type="radio" class="btn-check" name="search" id="depth-limit" autocomplete="off">
+                <label class="btn btn-outline-primary" for="depth-limit">Depth Limit</label>
+
+                <input type="radio" class="btn-check" name="search" id="iterative-deepening" autocomplete="off">
+                <label class="btn btn-outline-primary" for="iterative-deepening">Iterative Deepening</label>
+
+                <input type="radio" class="btn-check" name="search" id="uniform-cost" autocomplete="off">
+                <label class="btn btn-outline-primary" for="uniform-cost">Uniform Cost</label>
+
+                <input type="radio" class="btn-check" name="search" id="bidirectional-search" autocomplete="off">
+
+            </div>
+
+            <div class="py-2"></div>
+
+            <p class="col-8 my-1 fs-7 position-relative start-50 translate-middle-x">
+                Informed Search
+            </p>
+
+            <div id="Informed search" class="is" role="group" aria-label="informed search">
+                <input type="radio" class="btn-check" name="search" id="greedy" autocomplete="off">
+                <label class="btn btn-outline-primary" for="greedy">Greedy</label>
+
+                <input type="radio" class="btn-check" name="search" id="a*" autocomplete="off">
+                <label class="btn btn-outline-primary" for="a*">A*</label>
+
+
+            </div>
+            <button type="button" id="solve" class="nav_item solvify" href="solvifying.html">Solvify</button>
+            <a class="nav_item" href="http://127.0.0.1:5000/">Adversarial search</a>
+            <a class="nav_item" href="CSPs/index.html">CSPs</a>
+            <a class="nav_item" href="history.html">Search history</a>
+            <a class="nav_item" href="about.html">About solvify</a>
+
+        </nav>
+
+    </div>
+
+</body>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+</html>

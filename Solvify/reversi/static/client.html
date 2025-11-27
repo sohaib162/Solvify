@@ -1,0 +1,114 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Reversi</title>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+            integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="static/style.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital@1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<hr>
+
+<nav>
+<a href="#/games" class="p-4 mr-4 font-bold text-lg">all games</a>
+<a href="#/game" class="p-4 text-lg">my game</a>
+</nav>
+<main></main>
+<div id="message"></div>
+<!---------------------------- TEMPLATES ---------------------------->
+<script type="text/template" id="/games">
+	<section>
+		<h1 class="capitalize">Active games</h1>
+		<ul id="active-games"></ul>
+		<button id="new" class="mt-4 p-4">New Game</button>
+	</section>
+</script>
+
+<script type="text/template" id="/new-game">
+	<form id="new-game" class="flex flex-row items-center justify-center mt-4">
+		<fieldset class="p-6 rounded-sm">
+            <button id="cancel" class="p-4 text-center flex flex-row justify-center items-center"><span class="text-lg">&times;</span></button>
+				<input class="px-6 py-3 rounded-sm mx-4 w-80 mb-4" id="name" placeholder="Enter Your Name Here"/>
+				<input id="has-ai" type="checkbox" checked class="hidden">
+			<button class="btn px-6 py-3 rounded-sm uppercase" type="submit">Create</button>
+		</fieldset>
+	</form>
+</script>
+
+<script type="text/template" id="/game-state">
+	<li data-id="{{id}}" class="flex flex-row flex-nowrap justify-between items-center">
+		<div>
+            Black = <span class="black mr-4">{{black}}</span>
+            White = <span class="white">{{white}}</span>
+        </div>
+		<button class="watch underline">Spectate</button>
+	</li>
+</script>
+
+
+
+<div class="desc">
+	<div class="content">
+	  <p id="text"></p>
+	</div>
+  </div>
+  
+
+<script type="text/template" id="/game">
+	<div id="status" class="flex flex-col justify-center item-center">
+        <p class="status-heading text-xl font-bold uppercase mb-4 p-2" id="game-stat">Game Status</p>
+		<div>
+            <span class="black">{{black}} (black)</span> - {{black_count}}<br>
+        </div>
+		<div>
+            <span class="white">{{white}} (white)</span> - {{white_count}}<br>
+        </div>
+        <hr class="my-2" id="my_2">
+		Game state - {{state}}<br>
+		<strong class="current-ply">Current player - {{player}}</strong>
+		
+	</div>
+	<div id="game">{{game}}</div>
+</script>
+<script>
+
+var text = "Reversi, or Othello, is a board game where players take turns placing their colored discs on the board. A valid move is one that places a disc on an empty square such that it captures at least one of the opponent's discs by surrounding them between two of their own discs. Captured discs are then flipped to the player's color. The game continues until no more valid moves can be made, and the player with the most discs of their color on the board at the end wins. In this game you'll be playing against our AI, we challenge you to beat it  ";
+
+var textElement = document.getElementById("text");
+
+function displayText() {
+  var index = 0;
+  var displayInterval = setInterval(function() {
+    if (index < text.length) {
+      var letter = text.charAt(index);
+      textElement.innerHTML += letter;
+      index++;
+    } else {
+      clearInterval(displayInterval);
+      addEmoji();
+    }
+  }, 20); 
+}
+
+function addEmoji() {
+  var emoji = "&#x1F600;";
+  textElement.innerHTML += emoji;
+	emoji = "🤓 ...";
+  textElement.innerHTML += emoji;
+}
+
+displayText();
+
+
+</script>
+
+<script src="static/script.js"></script>
+
+</body>
+
+</html>

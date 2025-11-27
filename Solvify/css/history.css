@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Sigmar&display=swap');
+html,
+body {
+    background-color: #F5F5F5;
+    margin: 0px;
+    display: grid;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container {
+    display: grid;
+    grid-template: repeat(18, 50px) / repeat(36, 50px);
+    background-color: #F5F5F5;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container .header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    align-items: center;
+    height: 70px;
+    flex-direction: row;
+    grid-area: 1/1/2/40;
+    background-color: black;
+    color: #F5F5F5;
+    padding-left: 30px;
+    font-size: 1.3em;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.container .History {
+    grid-area: 3/3/24/39;
+    background-color: #e3e2e2;
+    border-radius: 50px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 40px;
+}
+
+.container .History h1 {
+    text-align: center;
+}
+
+.inp {
+    position: relative;
+    margin-left: 58%;
+    width: 40%;
+    max-width: 280px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.label {
+    position: absolute;
+    top: -4px;
+    left: 12px;
+    font-size: large;
+    color: rgba(0, 0, 0, 0.753);
+    font-weight: 500;
+    transform-origin: 0 0;
+    transform: translate3d(0, 0, 0);
+    transition: all .2s ease;
+    pointer-events: none;
+}
+
+.focus-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: rgba(0, 0, 0, .05);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 40%;
+    border: 0;
+    font-family: inherit;
+    padding: 16px 12px 0 12px;
+    height: 40px;
+    margin-bottom: 10px;
+    font-size: large;
+    border-radius: 20px;
+    font-weight: 400;
+    background: rgba(0, 0, 0, .02);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .3);
+    color: black;
+    transition: all .15s ease;
+}
+
+input:hover {
+    background: rgba(0, 0, 0, .04);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .5);
+}
+
+input:not(:placeholder-shown)+.label {
+    color: rgba(0, 0, 0, .5);
+    transform: translate3d(0, -12px, 0) scale(.75);
+}
+
+input:focus {
+    background: rgba(0, 0, 0, .05);
+    outline: none;
+    box-shadow: inset 0 -2px 0;
+}
+
+input:focus+.label {
+    color: rgba(255, 255, 255, 0);
+    transform: translate3d(0, -12px, 0) scale(.75)
+}
+
+input:focus+.focus-bg {
+    transform: scaleX(1);
+    transition: all .1s ease;
+}
+
+.table {
+    margin-top: 30px;
+    height: 600px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.back {
+    background-color: #e3e2e2;
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: auto 50%;
+    margin-top: 10px;
+    color: #000000;
+    border: none;
+    outline: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    margin-left: 100px;
+    margin-bottom: 20px;
+    height: 20px;
+    padding: 20px 10px 20px 0px;
+    font-size: 1em;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.back:hover {
+    transform: scale(1.01);
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.176);
+}

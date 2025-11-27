@@ -1,0 +1,283 @@
+
+*
+{
+    font-family: 'Poppins', sans-serif;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    color: #000;
+    min-width: 100vh;
+}
+
+
+input {
+    color: #333333;
+}
+
+body {
+
+background: white;
+}
+
+h1 {
+    text-align: center;
+    margin: 5px;
+    padding: 15px;
+}
+
+nav {
+    
+    background-color: #000;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 5px;
+}
+
+nav a {
+    transition: all ease .3s;
+}
+nav a:hover {
+    background-color:#e3e2e2;
+}
+
+main {
+    text-align: center;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+#game {
+    padding: 10px;
+}
+
+#game td{
+    width:60px;
+    height: 60px;
+    border:1px solid #e3e2e2;
+}
+
+td span {
+    border-radius: 50%;
+    margin: 5px;
+    height: 40px;
+    width: 40px;
+    display: block;
+}
+
+#game table {
+    position: absolute ;
+    top:67px;
+    right: 30%;
+    margin: auto;
+    width: 560px;
+    height: 560px;
+    background-color: #e3e2e2;
+    border-collapse: collapse;
+}
+
+#game td {
+    border-width: 2px;
+    padding: 3px;
+   
+    border-color: #000;
+}
+#game span {
+    border: 1px solid transparent;
+}
+#game span.b, #game span.w {
+    border-color: #e3e2e2;
+}
+
+#game .b {
+    background: #000;
+}
+
+#game .w {
+    background: #fff;
+}
+
+#status {
+  background: #e3e2e2;
+  padding: 20px 40px;
+  height: 467px;
+  width: 300px;
+  border-radius: 0 5px 5px 0;
+  position: absolute;
+  top: 50%;
+  left: 1%;
+  transform: translateY(-50%);
+  border: 2px solid #000;
+  z-index: 3;
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+
+.status-heading {
+  border-bottom: 2px solid #000;
+}
+
+#status strong {
+  padding: 5px 10px;
+  margin-top: 5px;
+  border: 3px solid #000;
+}
+
+hr {
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid #000;
+}
+
+#message fieldset{
+    text-align: center;
+    width: 300px;
+    margin: auto;
+    position: relative;
+    background: rgba(0,0,0,.3);
+}
+
+#message label {
+    display: block;
+    padding: 5px;
+    text-align: left;
+}
+
+#message #cancel {
+    position: absolute;
+    right: -5px;
+    top: -5px;
+    border-radius: 50%;
+    font-weight: bold;
+    border: 1px solid black;
+    width: 22px;
+    height: 22px;
+}
+
+button {
+    border-radius: 10px;
+}
+
+#active-games li {
+    border-bottom: 1px solid #000;
+    list-style:none;
+    line-height: 26px;
+    padding: 10px;
+}
+
+#active-games {
+    width: 500px;
+    margin: auto;
+}
+
+#active-games .watch {
+    float: right;
+}
+
+.copyright {
+    width: 100%;
+}
+
+.btn {
+    background: #e3e2e2;
+}
+#cancel {
+    background: #26d04e;
+    color: #000;
+    border: 1px solid #26d04e;
+    opacity: .5;
+}
+
+#new {
+    background: rgba(50,50,50, .4);
+}
+
+.watch {
+    color: #26d04e;
+}
+
+.current-ply{
+    border-radius: 12px;
+}
+
+.box1
+{
+    width: 50px;
+    height: 50px;
+    background-color: #000;
+}
+
+
+.box2
+{ 
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #000;
+    bottom: 4%;
+    left: 21%;
+    z-index: 0;
+}
+
+.desc {
+    height: 476px;
+    width: 300px;
+    background-color: #e3e2e2;
+    position: absolute;
+    top: 78.9px;
+    right: 2%;
+    border: 2px solid #000;
+ 
+    padding: 10px;
+    font-size: 16.5px;
+    overflow: auto;
+    color: #000;
+    font-family: Arial, sans-serif;
+  }
+  
+  .desc p {
+    margin: 0;
+  }
+  
+  .desc::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  .desc::-webkit-scrollbar-thumb {
+    background-color: #000;
+    border-radius: 5px;
+  }
+  
+  .desc::-webkit-scrollbar-track {
+    background-color: #e3e2e2;
+    border-radius: 5px;
+  }
+  
+
+  @keyframes typeText {
+    0% {
+      width: 0;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+
+
+#my_2  {
+    color: #26d04e;
+  }
+
